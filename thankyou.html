@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — JTZ Jams Tech Zone</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Meta Pixel Code -->
+  <script>
+    window.__jtzPageViewId = 'pv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1584431733518966');
+    fbq('track', 'PageView', {}, { eventID: window.__jtzPageViewId });
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1584431733518966&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand">
+        <img src="assets/img/logo.webp" alt="JTZ Jams Tech Zone Logo" class="brand-logo" width="34" height="34">
+        <span>JAMS TECH ZONE</span>
+      </a>
+      <a href="./" class="btn-pill btn-ghost btn-sm">Back to Store</a>
+    </div>
+  </header>
+
+  <main style="padding:56px 0;">
+    <div class="container" style="max-width:620px;">
+      <div class="checkout-card" style="text-align:center;">
+        <div style="width:60px;height:60px;border-radius:50%;background:var(--volt);color:var(--ink);display:grid;place-items:center;font-size:1.6rem;margin:0 auto 14px;">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h1 style="font-size:1.75rem;margin-bottom:8px;">Your order has been received.</h1>
+        <p style="color:var(--muted);margin-bottom:22px;">Our team will call you shortly to confirm delivery.</p>
+
+        <div style="text-align:left;background:var(--canvas);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px;">
+          <div class="summary-row"><span>Order ID</span><strong id="rc-id">JTZ-100245</strong></div>
+          <div class="summary-row"><span>Name</span><strong id="rc-name">—</strong></div>
+          <div class="summary-row"><span>Mobile</span><strong id="rc-phone">—</strong></div>
+          <div class="summary-row"><span>Address</span><strong id="rc-address">—</strong></div>
+          <div id="rc-items"></div>
+          <div class="summary-row"><span>Delivery Charge</span><strong id="rc-shipping">Free</strong></div>
+          <div class="summary-total" style="padding-bottom:0;"><span>Total Payable (COD)</span><span id="rc-total">৳1,590</span></div>
+        </div>
+
+        <a href="./" class="btn-pill btn-ink">Explore More Gear</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const fmt = (n) => '৳' + Number(n).toLocaleString('en-IN');
+      const raw = sessionStorage.getItem('jtzOrder');
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        document.getElementById('rc-id').textContent = d.orderId;
+        document.getElementById('rc-name').textContent = d.name;
+        document.getElementById('rc-phone').textContent = d.phone;
+        document.getElementById('rc-address').textContent = d.address;
+        document.getElementById('rc-shipping').textContent = d.shipping === 0 ? 'Free Delivery' : fmt(d.shipping);
+        document.getElementById('rc-total').textContent = fmt(d.total);
+        document.getElementById('rc-items').innerHTML = (d.items || [])
+          .map((i) => `<div class="summary-row"><span>${i.name} &times; ${i.qty}</span><strong>${fmt(i.price * i.qty)}</strong></div>`)
+          .join('');
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

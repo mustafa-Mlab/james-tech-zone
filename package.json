@@ -1,0 +1,9 @@
+{
+  "name": "doyita-jewelry",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Doyita Fine Jewelry & Classic Watches — Production Coming Soon Site",
+  "dependencies": {
+    "nodemailer": "^10.1.7"
+  }
+}
