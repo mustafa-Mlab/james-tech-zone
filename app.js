@@ -17,8 +17,39 @@
     return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
   }
 
+  function pushDataLayer(eventName, customData = {}, eventId) {
+    const map = {
+      AddToCart: 'add_to_cart',
+      InitiateCheckout: 'begin_checkout',
+      Purchase: 'purchase'
+    };
+    const gaEvent = map[eventName];
+    if (!gaEvent) return;
+    window.dataLayer = window.dataLayer || [];
+    const items = (customData.content_ids || []).map((id) => {
+      const p = cfg.products.find((item) => item.id === id);
+      return {
+        item_id: id,
+        item_name: p ? p.shortName : id,
+        price: p ? p.price : undefined,
+        quantity: quantities[id] || 1
+      };
+    });
+    window.dataLayer.push({ ecommerce: null });
+    window.dataLayer.push({
+      event: gaEvent,
+      event_id: eventId,
+      ecommerce: {
+        currency: customData.currency || 'BDT',
+        value: customData.value || 0,
+        items
+      }
+    });
+  }
+
   function trackMetaEvent(eventName, customData = {}, sendServerCapi = true, explicitEventId = null) {
     const eventId = explicitEventId || makeEventId(eventName.toLowerCase());
+    pushDataLayer(eventName, customData, eventId);
     if (typeof window.fbq === 'function') {
       window.fbq('track', eventName, customData, { eventID: eventId });
     }
