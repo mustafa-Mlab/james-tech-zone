@@ -28,7 +28,7 @@ export default async function handler(req, res) {
     const senderEmail = process.env.SMTP_USER || process.env.GMAIL_USER || 'mkamalhosssain@gmail.com';
     const rawPass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || process.env.GMAIL_PASS || '';
     const senderPass = rawPass.replace(/\s+/g, '');
-    const recipientEmail = process.env.ADMIN_EMAIL || process.env.WAITLIST_RECIPIENT || 'shwapno.fiy@gmail.com';
+    const recipientEmail = process.env.ADMIN_EMAIL || process.env.WAITLIST_RECIPIENT || senderEmail;
     const timestamp = new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' });
 
     const itemRows = (Array.isArray(items) ? items : [])
