@@ -93,7 +93,7 @@ window.JTZ_CONFIG = {
       noteEn: 'Client Video Slot 1 — L500 Pro live touch & Bluetooth call demo',
       noteBn: 'ভিডিও স্লট ১ — L500 Pro স্মার্ট ওয়াচের লাইভ টাচ ও কলিং ডেমো',
       poster: 'assets/img/l500-pro.webp',
-      videoUrl: ''
+      videoUrl: 'https://media.doyitajewelry.com/jtz/1.mp4'
     },
     {
       id: 'vid-2',
@@ -103,7 +103,7 @@ window.JTZ_CONFIG = {
       noteEn: 'Client Video Slot 2 — HOCO ES80 unboxing & ANC test',
       noteBn: 'ভিডিও স্লট ২ — HOCO ES80 আনবক্সিং ও নয়েজ ক্যান্সেলেশন টেস্ট',
       poster: 'assets/img/hoco-es80.webp',
-      videoUrl: ''
+      videoUrl: 'https://media.doyitajewelry.com/jtz/2.mp4'
     },
     {
       id: 'vid-3',
@@ -113,7 +113,7 @@ window.JTZ_CONFIG = {
       noteEn: 'Client Video Slot 3 — CYXG Q10 case LED & clip/in-ear wearing',
       noteBn: 'ভিডিও স্লট ৩ — CYXG Q10 কেস ওপেনিং ও ক্লিপ/ইন-ইয়ার স্টাইল',
       poster: 'assets/img/cyxg-q10.webp',
-      videoUrl: ''
+      videoUrl: 'https://media.doyitajewelry.com/jtz/3.mp4'
     },
     {
       id: 'vid-4',
@@ -123,7 +123,7 @@ window.JTZ_CONFIG = {
       noteEn: 'Client Video Slot 4 — RECRSI RE-HG24 gaming sync & RGB glow',
       noteBn: 'ভিডিও স্লট ৪ — RECRSI RE-HG24 গেমিং মোড ও RGB গ্লো ডেমো',
       poster: 'assets/img/recrsi-hg24.webp',
-      videoUrl: ''
+      videoUrl: 'https://media.doyitajewelry.com/jtz/4.mp4'
     }
   ]
 };
